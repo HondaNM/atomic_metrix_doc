@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atomic Metrics - Internal Development Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+            margin-bottom: 3rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            color: #007AFF;
+        }
+
+        .section-content {
+            color: #d0d0d0;
+            line-height: 1.8;
+        }
+
+        .section-content p {
+            margin-bottom: 1rem;
+        }
+
+        .section-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .section-content li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .section-content li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #007AFF;
+        }
+
+        /* Privacy Notice */
+        .privacy-notice {
+            background: rgba(255, 200, 0, 0.1);
+            border: 2px solid rgba(255, 200, 0, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .privacy-notice .section-title {
+            color: #ffc800;
+            font-size: 1.5rem;
+        }
+
+        .privacy-notice .section-content {
+            color: #ffeaa7;
+        }
+
+        .privacy-notice .section-content p {
+            margin-bottom: 1rem;
+        }
+
+        .privacy-notice .section-content strong {
+            color: #ffffff;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .feature-description {
+            color: #b0b0b0;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 3rem 2rem 2rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: #007AFF;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header {
+                padding: 2rem 1rem 1rem;
+            }
+
+            .logo {
+                font-size: 2rem;
+            }
+
+            .main-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            background: rgba(255, 200, 0, 0.2);
+            color: #ffc800;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="logo">🚴 Atomic Metrics</h1>
+            <p class="subtitle">Intelligent Cycling Training Analysis Platform</p>
+            <span class="badge">INTERNAL USE ONLY</span>
+        </div>
+
+        <!-- Privacy Notice -->
+        <div class="privacy-notice">
+            <h2 class="section-title">
+                <i class="ri-shield-check-line"></i>
+                Privacy & Usage Notice
+            </h2>
+            <div class="section-content">
+                <p>
+                    <strong>This application is a private internal development and testing tool.</strong>
+                </p>
+                <p>
+                    It is not publicly available and is used only by a small development team.
+                </p>
+                <p>
+                    Strava data is accessed only with explicit athlete authorization and is used solely for internal testing and research purposes.
+                </p>
+                <p>
+                    All data is deleted upon revocation of access.
+                </p>
+                <p>
+                    <strong>Contact:</strong> your_email@example.com
+                </p>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Overview Section -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="ri-information-line"></i>
+                    Overview
+                </h2>
+                <div class="section-content">
+                    <p>
+                        Atomic Metrics is an intelligent cycling training analysis platform that leverages AI technology 
+                        to provide personalized training insights and performance analysis. The platform integrates with 
+                        Strava to analyze cycling data and generate customized training plans.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Key Features -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="ri-star-line"></i>
+                    Key Features
+                </h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="ri-bar-chart-line"></i>
+                        </div>
+                        <h3 class="feature-title">Data Analysis</h3>
+                        <p class="feature-description">
+                            Comprehensive cycling data visualization and statistical analysis
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="ri-robot-line"></i>
+                        </div>
+                        <h3 class="feature-title">AI Training Plans</h3>
+                        <p class="feature-description">
+                            Personalized training plans generated using Claude AI with Extended Thinking
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="ri-pulse-line"></i>
+                        </div>
+                        <h3 class="feature-title">Power Analysis</h3>
+                        <p class="feature-description">
+                            Comprehensive power performance analysis and target setting
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="ri-target-line"></i>
+                        </div>
+                        <h3 class="feature-title">Goal Setting</h3>
+                        <p class="feature-description">
+                            Set power improvement goals with AI-generated training solutions
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="ri-links-line"></i>
+                        </div>
+                        <h3 class="feature-title">Strava Integration</h3>
+                        <p class="feature-description">
+                            Seamless synchronization with Strava cycling data
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="ri-calendar-check-line"></i>
+                        </div>
+                        <h3 class="feature-title">Training Management</h3>
+                        <p class="feature-description">
+                            Create, edit, and track training plans
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology Stack -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="ri-code-s-slash-line"></i>
+                    Technology Stack
+                </h2>
+                <div class="section-content">
+                    <ul>
+                        <li><strong>Backend:</strong> Flask + SQLAlchemy</li>
+                        <li><strong>Database:</strong> PostgreSQL</li>
+                        <li><strong>AI:</strong> Claude Opus 4.5 with Extended Thinking</li>
+                        <li><strong>Frontend:</strong> Chart.js + Bootstrap</li>
+                        <li><strong>Deployment:</strong> Hugging Face Spaces / Railway / Render</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Development Status -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="ri-tools-line"></i>
+                    Development Status
+                </h2>
+                <div class="section-content">
+                    <p>
+                        This application is currently in active development and testing phase. 
+                        It is intended for internal use by the development team only.
+                    </p>
+                    <p>
+                        All features are subject to change, and the application may not be fully stable 
+                        or production-ready at this time.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2025 Atomic Metrics. Internal Development Tool.</p>
+            <p style="margin-top: 0.5rem;">
+                For inquiries, contact: <a href="mailto:your_email@example.com">your_email@example.com</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
